@@ -1,0 +1,16 @@
+// The InkCity Threads poster (./worker.ts), a Worker of its own, apart from the
+// website's. Deployed by hand from the repo root — setup in ./README.md:
+//   pnpm dlx wrangler deploy -c scripts/threads/wrangler.jsonc
+{
+  "name": "inkcity-threads",
+  "main": "worker.ts",
+  "compatibility_date": "2026-11-01",
+  // 00:00 and 00:30 in UTC+12: the post, then its retry (./worker.ts). One trigger.
+  "triggers": { "crons": ["0,30 12 * * *"] },
+  "kv_namespaces": [
+    // The id `pnpm dlx wrangler kv namespace create THREADS` prints (README step 4).
+    { "binding": "THREADS", "id": "1858f85977cf4cf8a2804ade79208537" }
+  ],
+  // Keeps each run's console lines, so a failed post can be read about afterwards.
+  "observability": { "enabled": true }
+}

@@ -51,3 +51,9 @@ tmp.md
 /apps/desktop/src-tauri/icons/Assets.car
 
 .playwright-mcp
+
+# Threads posts drawn locally (scripts/threads/render.ts); CI publishes its own
+# to the `threads` branch. And wrangler's local state for the Threads Worker.
+/threads-out/
+.wrangler/
+.dev.vars

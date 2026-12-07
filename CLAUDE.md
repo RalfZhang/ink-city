@@ -38,6 +38,16 @@ What `data` serves today: `osm-v2/data/<date>.json[.gz]`, `osm-v2/city-list.json
 
 It deploys on its own, outside the release flow below: a Cloudflare Workers project with static assets only (as ralfz.com is), built from the repo root on pushes to `main` — the build and deploy commands are in [apps/web/wrangler.jsonc](apps/web/wrangler.jsonc) — while release-please's `exclude-paths` keeps `apps/web` out of the desktop's version. That exclusion only skips a commit whose files are *all* under `apps/web`, so commit website changes on their own: one that also touches `packages/*` or `pnpm-lock.yaml` bumps the desktop (check with `npx release-please release-pr --dry-run`).
 
+## Threads account
+
+An InkCity account on Threads posts each day's map at the day's first midnight in UTC+12 (12:00 UTC the day before), so a player who has just played their own local day, however far west, finds its post already up. The post's first line, `InkCity <date>`, is the line a result copied from the game opens with. Everything is in `scripts/threads/`, with setup in its [README](scripts/threads/README.md):
+
+- `render.ts` draws the next four days as 3:4 portraits with roads only and nothing written on them: Mondrian on Saturdays and Sundays, ink on other days (`day.ts`, `post.ts`). It reads each day from the CDN through the website's `loadDay` and never from Overpass.
+- [threads.yml](.github/workflows/threads.yml) runs `render.ts` after every precache run and publishes the result to the `threads` branch as one force-pushed commit. Only the poster and Meta's image fetch read that branch, so none of the `data` branch's rules apply to it.
+- `worker.ts` is the poster, a Cloudflare Worker of its own (`wrangler.jsonc`, deployed by hand). It posts the day due at 12:00 UTC, retries at 12:30 if the post isn't up, and keeps the access token in KV, refreshing it weekly.
+
+The Worker keeps the time, not GitHub, because GitHub's scheduled runs in this repo start hours late or not at all. That includes precache's, whose six days of lookahead absorb it.
+
 ## Contribution flow
 
 Never commit directly to `main`. For any change:

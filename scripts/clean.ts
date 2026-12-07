@@ -8,10 +8,11 @@
 //   pnpm run clean --git      also repack .git and drop unreachable objects
 //   pnpm run clean --all      all of the above
 //   pnpm run clean --setup-git   one-shot, idempotent: stop this clone from ever
-//                             fetching the `data` branch again (see below). Wired to
-//                             the "prepare" script, so `pnpm install` runs it — a
-//                             fresh clone is cleaned up without anyone typing
-//                             anything. Opt out with INKCITY_SKIP_GIT_SETUP=1.
+//                             fetching the `data` and `threads` branches again
+//                             (see below). Wired to the "prepare" script, so
+//                             `pnpm install` runs it — a fresh clone is cleaned up
+//                             without anyone typing anything. Opt out with
+//                             INKCITY_SKIP_GIT_SETUP=1.
 //
 // On .git: this repo's own source history is tiny (~9 MB for main + dev + every
 // tag). All the bloat is the CI-owned `data` branch — precache.yml republishes
@@ -23,12 +24,17 @@
 // fetches = 42 pinned snapshots = ~190 MB that a plain gc will not touch for
 // gc.reflogExpireUnreachable (30 days) at the earliest.
 //
-// So `--git` expires that one reflog before packing. It only ever drops
-// origin/data history, which is CI output that lives on the remote and is
-// served to the app over jsDelivr — never local work.
+// `threads` is the same kind of branch on a smaller scale: threads.yml
+// force-pushes the Threads account's next few posts to it, a few MB of PNGs
+// per run, as one orphan commit. Everything below about `data` goes for it too.
+//
+// So `--git` expires those two reflogs before packing. It only ever drops
+// origin/data and origin/threads history, which is CI output that lives on the
+// remote — never local work.
 //
 // Better still, stop fetching the branch at all (dev clones never read it
-// locally). Per-clone, reversible by dropping the config lines:
+// locally). Per-clone, reversible by dropping the config lines (and the same
+// again with `threads`):
 //   git config --add remote.origin.fetch '^refs/heads/data'
 //   git config gc.'refs/remotes/origin/data'.reflogExpire now
 //   git config gc.'refs/remotes/origin/data'.reflogExpireUnreachable now
@@ -79,9 +85,12 @@ function sizeOf(path: string): number {
 
 const mb = (bytes: number) => `${(bytes / 1024 / 1024).toFixed(0)} MB`;
 
-/** The remote-tracking reflog for the `data` branch, one entry per fetch, each
- * pinning a full OSM-JSON tree. See the header comment. */
-const DATA_REF = "refs/remotes/origin/data";
+/** The CI-owned branches a dev clone never reads, each force-pushed as one
+ * orphan commit per run: `data` (precache.yml) and `threads` (threads.yml).
+ * Their remote-tracking reflogs keep one entry per fetch, each pinning that
+ * fetch's whole tree. See the header comment. */
+const CI_BRANCHES = ["data", "threads"];
+const remoteRef = (branch: string) => `refs/remotes/origin/${branch}`;
 
 function git(args: string[]): string {
   return execFileSync("git", args, { cwd: ROOT, encoding: "utf8" }).trim();
@@ -97,7 +106,7 @@ function gitOk(args: string[]): boolean {
 }
 
 /** Idempotent per-clone git config so this working copy never re-accumulates the
- * `data` branch. Run from the "prepare" script, i.e. on every `pnpm install`,
+ * CI-owned branches. Run from the "prepare" script, i.e. on every `pnpm install`,
  * which is the first thing a fresh clone does — so nobody has to remember any of
  * it. Everything here is local to this clone and reversible by hand. */
 function setupGit(): void {
@@ -109,26 +118,29 @@ function setupGit(): void {
   if (!gitOk(["rev-parse", "--git-dir"]) || !gitOk(["remote", "get-url", "origin"])) return;
 
   const refspecs = git(["config", "--get-all", "remote.origin.fetch"]).split("\n");
-  if (!refspecs.includes("^refs/heads/data")) {
-    git(["config", "--add", "remote.origin.fetch", "^refs/heads/data"]);
-    console.log("[clean] this clone will no longer fetch the `data` branch (CI/CDN-only)");
-  }
-  // Safety net for an explicit `git fetch origin data`, which overrides the
-  // refspec above: let gc drop those snapshots instead of holding them 30 days.
-  git(["config", `gc.${DATA_REF}.reflogExpire`, "now"]);
-  git(["config", `gc.${DATA_REF}.reflogExpireUnreachable`, "now"]);
+  for (const branch of CI_BRANCHES) {
+    const ref = remoteRef(branch);
+    if (!refspecs.includes(`^refs/heads/${branch}`)) {
+      git(["config", "--add", "remote.origin.fetch", `^refs/heads/${branch}`]);
+      console.log(`[clean] this clone will no longer fetch the \`${branch}\` branch (CI output)`);
+    }
+    // Safety net for an explicit `git fetch origin <branch>`, which overrides the
+    // refspec above: let gc drop those snapshots instead of holding them 30 days.
+    git(["config", `gc.${ref}.reflogExpire`, "now"]);
+    git(["config", `gc.${ref}.reflogExpireUnreachable`, "now"]);
 
-  if (!gitOk(["rev-parse", "--verify", "--quiet", DATA_REF])) return;
-  const before = sizeOf(join(ROOT, ".git"));
-  // Tolerate a missing reflog: a ref created by `git clone` has no reflog yet,
-  // and `git reflog expire` treats that as an error. `update-ref -d` drops the
-  // reflog along with the ref anyway — expiring first only matters once entries
-  // exist (i.e. after a later fetch).
-  gitOk(["reflog", "expire", "--expire=now", "--expire-unreachable=now", DATA_REF]);
-  git(["update-ref", "-d", DATA_REF]);
-  git(["gc", "--prune=now", "--quiet"]);
-  const after = sizeOf(join(ROOT, ".git"));
-  console.log(`[clean] dropped the fetched \`data\` snapshot: .git ${mb(before)} -> ${mb(after)}`);
+    if (!gitOk(["rev-parse", "--verify", "--quiet", ref])) continue;
+    const before = sizeOf(join(ROOT, ".git"));
+    // Tolerate a missing reflog: a ref created by `git clone` has no reflog yet,
+    // and `git reflog expire` treats that as an error. `update-ref -d` drops the
+    // reflog along with the ref anyway — expiring first only matters once entries
+    // exist (i.e. after a later fetch).
+    gitOk(["reflog", "expire", "--expire=now", "--expire-unreachable=now", ref]);
+    git(["update-ref", "-d", ref]);
+    git(["gc", "--prune=now", "--quiet"]);
+    const after = sizeOf(join(ROOT, ".git"));
+    console.log(`[clean] dropped the fetched \`${branch}\` snapshot: .git ${mb(before)} -> ${mb(after)}`);
+  }
 }
 
 if (flags.has("--setup-git")) {
@@ -185,9 +197,11 @@ if (want("--rust")) {
 
 if (want("--git")) {
   const before = sizeOf(join(ROOT, ".git"));
-  // Fails when the ref has no reflog yet (fresh clone) — harmless either way.
-  if (gitOk(["reflog", "expire", "--expire=now", "--expire-unreachable=now", DATA_REF])) {
-    console.log(`[clean] expired the ${DATA_REF} reflog (CI output, re-fetchable)`);
+  for (const ref of CI_BRANCHES.map(remoteRef)) {
+    // Fails when the ref has no reflog yet (fresh clone) — harmless either way.
+    if (gitOk(["reflog", "expire", "--expire=now", "--expire-unreachable=now", ref])) {
+      console.log(`[clean] expired the ${ref} reflog (CI output, re-fetchable)`);
+    }
   }
   execFileSync("git", ["gc", "--prune=now"], { cwd: ROOT, stdio: "inherit" });
   const after = sizeOf(join(ROOT, ".git"));

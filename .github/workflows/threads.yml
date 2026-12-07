@@ -1,0 +1,71 @@
+name: Threads images
+
+# Draws the InkCity Threads account's next few posts — each day's map as a 3:4
+# portrait PNG, roads only, and the words to post it with (scripts/threads/render.ts)
+# — and publishes them to the `threads` branch. A Cloudflare Worker
+# (scripts/threads/worker.ts) posts each day from there at 12:00 UTC, its midnight
+# in UTC+12. The posting isn't done here because GitHub's schedule can't keep that
+# time: this repo's scheduled precache runs start hours late, when they start at all.
+#
+# The `threads` branch holds nothing but these files, as one commit force-pushed
+# each run. It's no client's contract (CLAUDE.md, "Files clients fetch at runtime"),
+# only what the Worker and Meta's image fetch read.
+
+on:
+  # Right after each precache run, which is when a new day can have appeared;
+  # whatever its conclusion, since a run that alarmed still published what it got.
+  workflow_run:
+    workflows: ["Precache OSM"]
+    types: [completed]
+  # A change to the drawing or the words reaches the next post without waiting
+  # for the next precache run.
+  push:
+    branches: [main]
+    paths: ["scripts/threads/**"]
+  workflow_dispatch: {}
+
+concurrency:
+  group: threads
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v5
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: pnpm
+
+      # Unlike ci.yml and precache.yml, without --ignore-scripts: the drawing needs
+      # node-canvas, whose install script fetches its prebuilt binary (allowBuilds
+      # in pnpm-workspace.yaml lets it run).
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      # The next four days, all or nothing: a day that can't be drawn fails the
+      # run before anything is written, and the branch keeps its last good set.
+      - name: Draw the next posts
+        run: pnpm threads-render -o threads-out
+
+      - name: Publish to the threads branch
+        run: |
+          cd threads-out
+          git init -q -b threads
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "threads: $(date -u +%F)"
+          git push -f "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" threads
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

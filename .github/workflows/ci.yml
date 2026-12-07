@@ -23,9 +23,9 @@ name: CI
 
 on:
   push:
-    # `data` is the CI-owned branch precache.yml force-pushes map data to; it
-    # holds no source.
-    branches-ignore: [data]
+    # `data` and `threads` are the CI-owned branches precache.yml and threads.yml
+    # force-push their output to; they hold no source.
+    branches-ignore: [data, threads]
     paths-ignore: ["**/*.md", "docs/**"]
   pull_request:
     paths-ignore: ["**/*.md", "docs/**"]
@@ -78,6 +78,7 @@ jobs:
           pnpm web-test
           pnpm label-test
           pnpm water-test
+          pnpm threads-test
 
       # With no arguments osm-cli throws its usage line, which it can only reach
       # once every module it imports has loaded — no Overpass request involved.
