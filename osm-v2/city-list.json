@@ -1,0 +1,301 @@
+{
+  "list": {
+    "2026-11-19": {
+      "id": 1278994,
+      "wikiId": 162442,
+      "name": "Prayagraj",
+      "localName": "प्रयागराज",
+      "country": "IN",
+      "lat": 25.4381302,
+      "lon": 81.8338005,
+      "population": 5954391
+    },
+    "2026-11-20": {
+      "id": 1070940,
+      "wikiId": 3915,
+      "name": "Antananarivo",
+      "localName": "Tananarive",
+      "country": "MG",
+      "lat": -18.9100122,
+      "lon": 47.5255809,
+      "population": 1275207
+    },
+    "2026-11-21": {
+      "id": 6167865,
+      "wikiId": 172,
+      "name": "Toronto",
+      "localName": "Toronto",
+      "country": "CA",
+      "lat": 43.6534817,
+      "lon": -79.3839347,
+      "population": 2794356
+    },
+    "2026-11-22": {
+      "id": 3068160,
+      "wikiId": 43453,
+      "name": "Plzeň",
+      "localName": "Plzeň",
+      "country": "CZ",
+      "lat": 49.7477415,
+      "lon": 13.3775249,
+      "population": 187928
+    },
+    "2026-11-23": {
+      "id": 4460243,
+      "wikiId": 16565,
+      "name": "Charlotte",
+      "localName": "Charlotte",
+      "country": "US",
+      "lat": 35.2272086,
+      "lon": -80.8430827,
+      "population": 874579
+    },
+    "2026-11-24": {
+      "id": 7266440,
+      "name": "Brades",
+      "localName": "Brades",
+      "country": "MS",
+      "lat": 16.7898749,
+      "lon": -62.2099434,
+      "population": 1000
+    },
+    "2026-11-25": {
+      "id": 3003603,
+      "wikiId": 1476,
+      "name": "Le Mans",
+      "localName": "Le Mans",
+      "country": "FR",
+      "lat": 48.0073849,
+      "lon": 0.1967849,
+      "population": 146249
+    },
+    "2026-11-26": {
+      "id": 3513392,
+      "name": "Philipsburg",
+      "localName": "Philipsburg",
+      "country": "SX",
+      "lat": 18.0250713,
+      "lon": -63.0483073,
+      "population": 1400
+    },
+    "2026-11-27": {
+      "id": 2392087,
+      "wikiId": 3799,
+      "name": "Porto-Novo",
+      "localName": "Porto Novo",
+      "country": "BJ",
+      "lat": 6.4990718,
+      "lon": 2.6253361,
+      "population": 234168
+    },
+    "2026-11-28": {
+      "id": 3060972,
+      "wikiId": 1780,
+      "name": "Bratislava",
+      "localName": "Bratislava",
+      "country": "SK",
+      "lat": 48.1516988,
+      "lon": 17.1093063,
+      "population": 480902
+    },
+    "2026-11-29": {
+      "id": 2820256,
+      "wikiId": 3012,
+      "name": "Ulm",
+      "localName": "Ulm",
+      "country": "DE",
+      "lat": 48.3984968,
+      "lon": 9.9912458,
+      "population": 129942
+    },
+    "2026-11-30": {
+      "id": 1502026,
+      "wikiId": 919,
+      "name": "Krasnoyarsk",
+      "localName": "Красноярск",
+      "country": "RU",
+      "lat": 56.0091173,
+      "lon": 92.872586,
+      "population": 1092851
+    },
+    "2026-12-01": {
+      "id": 1278710,
+      "wikiId": 48403,
+      "name": "Amritsar",
+      "localName": "ਅੰਮ੍ਰਿਤਸਰ",
+      "country": "IN",
+      "lat": 31.6356659,
+      "lon": 74.8787496,
+      "population": 1159227
+    },
+    "2026-12-02": {
+      "id": 1007311,
+      "wikiId": 5468,
+      "name": "Durban",
+      "localName": "ITheku",
+      "country": "ZA",
+      "lat": -29.8618145,
+      "lon": 31.009909,
+      "population": 595061
+    },
+    "2026-12-03": {
+      "id": 2036892,
+      "wikiId": 535534,
+      "name": "Hohhot",
+      "localName": "ᠬᠥᠬᠡᠬᠣᠲᠠ",
+      "country": "CN",
+      "lat": 40.8184528,
+      "lon": 111.6601939,
+      "population": 3446100
+    },
+    "2026-12-04": {
+      "id": 3041563,
+      "wikiId": 1863,
+      "name": "Andorra la Vella",
+      "localName": "Andorra la Vella",
+      "country": "AD",
+      "lat": 42.5069391,
+      "lon": 1.5212467,
+      "population": 24042
+    },
+    "2026-12-05": {
+      "id": 1622786,
+      "wikiId": 14634,
+      "name": "Makassar",
+      "localName": "Makassar",
+      "country": "ID",
+      "lat": -5.1342962,
+      "lon": 119.4124282,
+      "population": 1338663
+    },
+    "2026-12-06": {
+      "id": 3099434,
+      "wikiId": 1792,
+      "name": "Gdańsk",
+      "localName": "Gdańsk",
+      "country": "PL",
+      "lat": 54.3482907,
+      "lon": 18.6540233,
+      "population": 487834
+    },
+    "2026-12-07": {
+      "id": 2867714,
+      "wikiId": 1726,
+      "name": "Munich",
+      "localName": "München",
+      "country": "DE",
+      "lat": 48.1371079,
+      "lon": 11.5753822,
+      "population": 1510378
+    },
+    "2026-12-08": {
+      "id": 2501152,
+      "wikiId": 187346,
+      "name": "Constantine",
+      "localName": "قسنطينة",
+      "country": "DZ",
+      "lat": 36.3641642,
+      "lon": 6.6084281,
+      "population": 465138
+    },
+    "2026-12-09": {
+      "id": 1496153,
+      "wikiId": 898,
+      "name": "Omsk",
+      "localName": "Омск",
+      "country": "RU",
+      "lat": 54.991375,
+      "lon": 73.371529,
+      "population": 1101367
+    },
+    "2026-12-10": {
+      "id": 681290,
+      "wikiId": 100188,
+      "name": "Cluj-Napoca",
+      "localName": "Cluj-Napoca",
+      "country": "RO",
+      "lat": 46.769379,
+      "lon": 23.5899542,
+      "population": 286598
+    },
+    "2026-12-11": {
+      "id": 2193733,
+      "wikiId": 37100,
+      "name": "Auckland",
+      "localName": "Auckland",
+      "country": "NZ",
+      "lat": -36.852095,
+      "lon": 174.7631803,
+      "population": 1470100
+    },
+    "2026-12-12": {
+      "id": 717582,
+      "wikiId": 102397,
+      "name": "Miskolc",
+      "localName": "Miskolc",
+      "country": "HU",
+      "lat": 48.1030643,
+      "lon": 20.7900429,
+      "population": 141440
+    },
+    "2026-12-13": {
+      "id": 586523,
+      "wikiId": 131290,
+      "name": "Ganja",
+      "localName": "Gəncə",
+      "country": "AZ",
+      "lat": 40.6798083,
+      "lon": 46.3597178,
+      "population": 331400
+    },
+    "2026-12-14": {
+      "id": 5325738,
+      "wikiId": 49256,
+      "name": "Bakersfield",
+      "localName": "Bakersfield",
+      "country": "US",
+      "lat": 35.3738712,
+      "lon": -119.019463,
+      "population": 403455
+    },
+    "2026-12-15": {
+      "id": 298333,
+      "wikiId": 133118,
+      "name": "Şanlıurfa",
+      "localName": "Şanlıurfa",
+      "country": "TR",
+      "lat": 37.1596239,
+      "lon": 38.791929,
+      "population": 1985753
+    },
+    "2026-12-16": {
+      "id": 261745,
+      "wikiId": 160544,
+      "name": "Heraklion",
+      "localName": "Ηράκλειο",
+      "country": "GR",
+      "lat": 35.33908,
+      "lon": 25.1332843,
+      "population": 145440
+    },
+    "2026-12-17": {
+      "id": 3042237,
+      "name": "Douglas",
+      "localName": "Douglas",
+      "country": "IM",
+      "lat": 54.149774,
+      "lon": -4.4779021,
+      "population": 26218
+    },
+    "2026-12-18": {
+      "id": 2711537,
+      "wikiId": 25287,
+      "name": "Gothenburg",
+      "localName": "Göteborg",
+      "country": "SE",
+      "lat": 57.7072326,
+      "lon": 11.9670171,
+      "population": 674529
+    }
+  }
+}
