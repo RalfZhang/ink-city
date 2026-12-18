@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.16.1](https://github.com/RalfZhang/ink-city/compare/v0.16.0...v0.16.1) (2026-12-18)
+
+
+### Bug Fixes
+
+* add customized cities ([a415566](https://github.com/RalfZhang/ink-city/commit/a41556673dacd0c435204ab411476039b4fbe9a0))
+* disclaimer ([5fa4fcb](https://github.com/RalfZhang/ink-city/commit/5fa4fcb29921d3a350c192cf76030ee1bc16f534))
+
 ## [0.16.0](https://github.com/RalfZhang/ink-city/compare/v0.15.0...v0.16.0) (2026-11-22)
 
 
