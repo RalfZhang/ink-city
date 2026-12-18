@@ -176,22 +176,27 @@ jobs:
       - name: Build osm-cli sidecar (macOS universal)
         if: matrix.platform == 'macos-latest'
         run: |
-          npx tsx scripts/build-sidecar.ts --bun-target=bun-darwin-arm64 --triple=aarch64-apple-darwin
-          npx tsx scripts/build-sidecar.ts --bun-target=bun-darwin-x64 --triple=x86_64-apple-darwin
+          pnpm exec tsx scripts/build-sidecar.ts --bun-target=bun-darwin-arm64 --triple=aarch64-apple-darwin
+          pnpm exec tsx scripts/build-sidecar.ts --bun-target=bun-darwin-x64 --triple=x86_64-apple-darwin
           lipo -create \
             apps/desktop/src-tauri/binaries/ink-city-osm-cli-aarch64-apple-darwin \
             apps/desktop/src-tauri/binaries/ink-city-osm-cli-x86_64-apple-darwin \
             -output apps/desktop/src-tauri/binaries/ink-city-osm-cli-universal-apple-darwin
 
+      # `pnpm exec`, not `npx`, in all three sidecar steps. Since npm 11.21.2
+      # (Node 24.24), npx quotes the bin's name for cmd.exe, and cmd.exe then
+      # resolves `%~dp0` in pnpm's `node_modules\.bin\tsx.CMD` to the working
+      # directory: the shim looks for tsx one folder above the repo and fails
+      # with MODULE_NOT_FOUND (npm/cli#10344).
       - name: Build osm-cli sidecar (Windows)
         if: matrix.platform == 'windows-latest'
-        run: npx tsx scripts/build-sidecar.ts --bun-target=bun-windows-x64 --triple=x86_64-pc-windows-msvc
+        run: pnpm exec tsx scripts/build-sidecar.ts --bun-target=bun-windows-x64 --triple=x86_64-pc-windows-msvc
 
       # glibc build (`bun-linux-x64`, not `-musl`): it has to run on the same
       # systems the bundles target, and deb/rpm/AppImage are all glibc.
       - name: Build osm-cli sidecar (Linux)
         if: startsWith(matrix.platform, 'ubuntu')
-        run: npx tsx scripts/build-sidecar.ts --bun-target=bun-linux-x64 --triple=x86_64-unknown-linux-gnu
+        run: pnpm exec tsx scripts/build-sidecar.ts --bun-target=bun-linux-x64 --triple=x86_64-unknown-linux-gnu
 
       # macOS 26 draws the app icon from a compiled asset catalog rather than the
       # .icns (see the verification step after the build), and `actool` — which
