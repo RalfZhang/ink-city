@@ -133,8 +133,10 @@ jobs:
             curl wget file libssl-dev libgtk-3-dev
 
       - name: Setup pnpm
-        uses: pnpm/action-setup@v4
+        uses: pnpm/action-setup@v6
 
+      # The major in .nvmrc, written out here and not read from it: a dispatch
+      # against an older tag checks out a tree that has no .nvmrc.
       - name: Setup Node
         uses: actions/setup-node@v5
         with:
