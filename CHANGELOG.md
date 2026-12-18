@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.16.2](https://github.com/RalfZhang/ink-city/compare/v0.16.1...v0.16.2) (2026-12-18)
+
+
+### Bug Fixes
+
+* disclaimer position ([168f99f](https://github.com/RalfZhang/ink-city/commit/168f99f74e91c0b9cb215054f0cafe0aa87401f9))
+* settings height ([6fa6b20](https://github.com/RalfZhang/ink-city/commit/6fa6b202fc01841a85048415679854fe230e1c9c))
+
 ## [0.16.1](https://github.com/RalfZhang/ink-city/compare/v0.16.0...v0.16.1) (2026-12-18)
 
 
