@@ -25,10 +25,10 @@ export default function Footer() {
   const { t } = useTranslation();
   return (
     <footer className="imprint">
+      <p>{t("footer.disclaimer")}</p>
       <p>
         <Trans i18nKey="footer.osm" components={[<ExtLink href={OSM_COPYRIGHT_URL} />, <ExtLink href={ODBL_URL} />]} />
       </p>
-      <p>{t("footer.disclaimer")}</p>
       <p>
         <Trans i18nKey="footer.geonames" components={[<ExtLink href={GEONAMES_URL} />, <ExtLink href={CC_BY_URL} />]} />
       </p>

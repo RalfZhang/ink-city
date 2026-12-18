@@ -4,7 +4,7 @@ import { getVersion } from "@tauri-apps/api/app";
 import { openUrl } from "@tauri-apps/plugin-opener";
 import { Trans, useTranslation } from "react-i18next";
 import { ArrowUpRight } from "lucide-react";
-import { CC_BY_URL, GEONAMES_URL, GITHUB_ISSUES, ODBL_URL, OSM_COPYRIGHT_URL, VISUAL_DESIGNER, WEBSITE_URL } from "@inkcity/core";
+import { CC_BY_URL, DEVELOPER_URL, GEONAMES_URL, GITHUB_ISSUES, ODBL_URL, OSM_COPYRIGHT_URL, VISUAL_DESIGNER, WEBSITE_URL } from "@inkcity/core";
 import { errorText, useAction } from "@/lib/action";
 import { logError } from "@/lib/log";
 import { useToast } from "@inkcity/ui/game";
@@ -232,15 +232,15 @@ export default function AboutTab({ status, onToggleDevMode }: { status: Status; 
       </Sec>
 
       <footer className="imprint">
+        <p>{t("about.mapDisclaimer")}</p>
         <p>
           <Trans i18nKey="about.osmAttribution" components={[<ExtLink href={OSM_COPYRIGHT_URL} />, <ExtLink href={ODBL_URL} />]} />
         </p>
-        <p>{t("about.mapDisclaimer")}</p>
         <p>
           <Trans i18nKey="about.geonamesAttribution" components={[<ExtLink href={GEONAMES_URL} />, <ExtLink href={CC_BY_URL} />]} />
         </p>
         <p>{t("about.designCredit", { name: VISUAL_DESIGNER })}</p>
-        <p className="imprint__last">© {new Date().getFullYear()} Ralf Zhang</p>
+        <p className="imprint__last">© {new Date().getFullYear()} <ExtLink href={DEVELOPER_URL} >Ralf Zhang</ExtLink></p>
       </footer>
     </>
   );
