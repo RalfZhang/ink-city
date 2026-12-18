@@ -20,7 +20,7 @@ The window is the day's map, drawn from the same cached data as the wallpaper (`
 
 ## Data
 
-City pins live in `packages/core/data/` (two schema-identical pools), next to `countries.json`, the guess-the-country game's answer table. The daily schedule draws from `cities-famous.json` + `cities-countries.json`, and the app compiles the same two in as its Customized-mode search index. For the pools' relationship, the `localName` language/script rules, how countries.json's reference points were chosen, and how to regenerate them, see [packages/core/data/README.md](packages/core/data/README.md).
+City pins live in `packages/core/data/` (three schema-identical pools), next to `countries.json`, the guess-the-country game's answer table. The daily schedule draws from `cities-famous.json` + `cities-countries.json` + `cities-customized.json` (cities added by hand), and the app compiles the same three in as its Customized-mode search index. For the pools' relationship, the `localName` language/script rules, how countries.json's reference points were chosen, and how to regenerate them, see [packages/core/data/README.md](packages/core/data/README.md).
 
 ## Guess-the-country game
 

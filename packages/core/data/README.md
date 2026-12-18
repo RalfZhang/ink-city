@@ -1,24 +1,25 @@
 # City data pools
 
-Two **schema-identical** JSON pools — each entry is
+The `cities-*.json` files are **schema-identical** JSON pools — each entry is
 `{ id, name, localName, country, lat, lon, population }`, so they're drop-in
-interchangeable. `id` is the GeoNames `geonameid` in **both**, so the same city
+interchangeable. `id` is the GeoNames `geonameid` in **every pool**, so the same city
 carries the same id across pools and they can be joined/deduped by id.
-`cities-famous.json` carries one extra key, `wikiId` — additive, so it still
-deserializes anywhere the others do.
+`cities-famous.json` and `cities-customized.json` carry one extra key, `wikiId` —
+additive, so they still deserialize anywhere the others do.
 
 | File | Pins | What it is |
 |---|---|---|
 | `cities-famous.json` | 992 | Fame-ranked (Wikidata sitelinks × log₁₀ pop). **The schedule and the desktop search.** |
 | `cities-countries.json` | 284 | Capital + largest city of every inhabited ISO 3166-1 region, deduped. **Ditto.** |
+| `cities-customized.json` | few | Cities added by hand — see [below](#cities-customizedjson--added-by-hand). **Ditto.** |
 
 `countries.json` sits beside them but isn't a pool: it's the guess-the-country game's
 table of answers — see [the last section](#countriesjson--the-guess-the-country-table).
 
-The two `cities-*.json` pools fill both runtime roles. The CI-authored schedule draws
+The `cities-*.json` pools fill both runtime roles. The CI-authored schedule draws
 every daily city from them (see
 [random-city-strategy.md](../../../docs/random-city-strategy.md)), and the desktop app
-compiles the same two files in as its **Customized-mode name search** index — merged
+compiles the same files in as its **Customized-mode name search** index — merged
 and deduped by id exactly as the schedule merges them (`mergePools` in
 `packages/core/src/schedule.ts`, mirrored by `merge_pools` in
 [`apps/desktop/src-tauri/src/city.rs`](../../../apps/desktop/src-tauri/src/city.rs)). So any city that can come up
@@ -28,7 +29,7 @@ added to its `POOLS`. Should the two roles ever need different lists — a searc
 wants whatever users are likely to type, the schedule whatever makes the best
 wallpapers — split them deliberately and change that test with it.
 
-A third pool, `cities.json` (the top 1000 by population, from GeoNames), used to
+An older pool, `cities.json` (the top 1000 by population, from GeoNames), used to
 fill both roles: first as the daily city (a population-ordered rotation), then only
 as the search index, which releases up to v0.13.0 also re-downloaded daily from
 `main`. It was removed with the legacy id-keyed CI flow after 2026-11-01.
@@ -48,6 +49,24 @@ localName passes below rewrite *just* the `localName` line via text-level replac
 leaving every other byte intact (so floats like `"lon": 10.0` and trailing newline
 don't reformat).
 
+## `cities-customized.json` — added by hand
+
+For a city you want in the daily draw that the generated pools don't have. Add an
+entry by hand; nothing regenerates this file. Each field comes from the same place
+as in `cities-famous.json`:
+
+- `id` — the GeoNames id (Wikidata `P1566`).
+- `wikiId` — the Wikidata Q-number, minus the `Q`.
+- `name` / `localName` — the English name, and the local one by the
+  [`localName` rules](#localname-field--what-languagescript-it-holds).
+- `country` — by the [ISO code rules](#country-field--which-iso-code), and already in
+  [`countries.json`](#countriesjson--the-guess-the-country-table) (`pnpm guess-test`
+  checks).
+- `lat` / `lon` — the OSM `place` node that carries the city's `wikidata` tag, by the
+  [resolution rules](#resolution-rules).
+- `population` — Wikidata's preferred `P1082`. It only ranks the desktop's search
+  results.
+
 ## `country` field — which ISO code
 
 `country` is an **ISO 3166-1 alpha-2 code**, and a place gets **its own** code before
@@ -58,8 +77,8 @@ back to the sovereign ISO assigns it — Crimea → `UA` (ISO 3166-2 `UA-43` / `
 Kosovo has no ISO 3166-1 code at all and uses the user-assigned **`XK`**.
 
 That's exactly the GeoNames `country code` column, which makes the invariant
-checkable: join both pools to `cities1000.txt` by `id` and every `country` must
-match. It holds for all 1276 pins except Monte Águila, which has no `cities1000.txt`
+checkable: join the pools to `cities1000.txt` by `id` and every `country` must
+match. It holds for every pin except Monte Águila, which has no `cities1000.txt`
 row at all (see below). Across pools it's also
 consistent: shared ids never disagree on `country`, which is what lets
 [`mergePools`](../src/schedule.ts) pick a winner without moving a
@@ -67,7 +86,7 @@ city between country cooldowns.
 
 ## `lat` / `lon` — where the coordinates come from
 
-**Both curated pools take their coordinates from the OSM `place` *node*, joined on
+**Every pool takes its coordinates from the OSM `place` *node*, joined on
 OSM's `wikidata` tag.**
 
 This matters more here than it would elsewhere, because the coordinate is not a
@@ -236,7 +255,7 @@ one renders the same frame — previously they could differ by up to 21 km.
   to be GeoNames too; they now come from OSM `place` nodes — see
   [`lat` / `lon`](#lat--lon--where-the-coordinates-come-from). Ngerulmud's
   `population: 0` is *not* one of those: Palau's capital is government buildings only
-  and genuinely has no residents. It's the sole 0 in either pool, which puts it last in
+  and genuinely has no residents. It's the sole 0 in any pool, which puts it last in
   the population-descending search ranking — a `city.rs` tiebreak question, not a data one.
 
 ### `cities-famous.json` specifics
@@ -330,7 +349,7 @@ Target-language priority: **CURATED > China autonomous region > India state > mu
 
 ## `countries.json` — the guess-the-country table
 
-One row per country/region code the two schedule pools contain — exactly the answers
+One row per country/region code the schedule pools contain — exactly the answers
 the daily game can have (243) — as `{ code, name, lat, lon }`. Read by the game itself
 (`packages/core/src/guess`, handed in by the host, like every core consumer of this directory),
 and bundled into the backend (`apps/desktop/src-tauri/src/guess_store.rs`), which needs the codes to

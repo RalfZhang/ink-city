@@ -80,11 +80,10 @@ is also what makes the cooldowns possible at all, since a random pick can't be
 recomputed, only remembered.
 
 **Pool** — every `packages/core/data/cities-*.json` (currently `cities-famous.json` +
-`cities-countries.json`), merged and **deduped by `id`**, with later files
-winning: ~1055 cities from 1276 rows. `cities.json` is excluded on purpose (the
-hyphen in the glob) — it belongs to the legacy rotation, and is now only that
-deprecated CI flow's list. The desktop's Customized-mode search index is this same
-merged pool, compiled in (`apps/desktop/src-tauri/src/city.rs`). The two pools share ids
+`cities-countries.json` + `cities-customized.json`, the last added to by hand),
+merged and **deduped by `id`**, with later files winning: ~1055 cities. The
+desktop's Customized-mode search index is this same merged pool, compiled in
+(`apps/desktop/src-tauri/src/city.rs`). The famous and countries pools share ids
 for the 221 cities they both list but differ in coordinate precision and in how
 they spell names (`Bogotá` vs `Bogota`); `cities-famous.json` wins those by glob
 order. `country` is **not** one of the divergences — all pools carry the same ISO

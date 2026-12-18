@@ -29,8 +29,9 @@ use unicode_normalization::UnicodeNormalization;
 /// The schedule's pools in the order CI merges them (scripts/osm-cli.ts reads
 /// `packages/core/data/cities-*.json` sorted by name), named so a test can check that a
 /// pool added there isn't missing here.
-const POOLS: [(&str, &str); 2] = [
+const POOLS: &[(&str, &str)] = &[
     ("cities-countries.json", include_str!("../../../../packages/core/data/cities-countries.json")),
+    ("cities-customized.json", include_str!("../../../../packages/core/data/cities-customized.json")),
     ("cities-famous.json", include_str!("../../../../packages/core/data/cities-famous.json")),
 ];
 
