@@ -170,6 +170,7 @@
     "logsDesc": "Dołącz dziennik, zgłaszając problem.",
     "openLogs": "Otwórz dzienniki",
     "osmAttribution": "Dane mapy drogowej © współtwórcy <0>OpenStreetMap</0>, na licencji <1>ODbL</1>.",
+    "mapDisclaimer": "Niektóre linie mapy mogą być zniekształcone ze względów estetycznych; nie używaj jej jako dokładnej mapy.",
     "geonamesAttribution": "Lista miast z <0>GeoNames</0>, na licencji <1>CC BY 4.0</1>.",
     "designCredit": "Ikona aplikacji i oprawa wizualna mapy: {{name}}",
     "devOn": "Tryb dewelopera włączony",

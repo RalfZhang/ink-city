@@ -34,6 +34,7 @@
   },
   "footer": {
     "osm": "Data peta jalan © kontributor <0>OpenStreetMap</0>, dilisensikan di bawah <1>ODbL</1>.",
+    "disclaimer": "Beberapa garis peta mungkin diubah demi estetika; jangan gunakan sebagai peta yang akurat.",
     "geonames": "Daftar kota dari <0>GeoNames</0>, dilisensikan di bawah <1>CC BY 4.0</1>.",
     "credit": "Ikon aplikasi dan desain visual peta oleh {{name}}",
     "source": "Kode sumber",

@@ -34,6 +34,7 @@
   },
   "footer": {
     "osm": "Dados do mapa de ruas © colaboradores do <0>OpenStreetMap</0>, licenciados sob <1>ODbL</1>.",
+    "disclaimer": "Algumas linhas do mapa podem estar deformadas por estética; não o use como um mapa preciso.",
     "geonames": "Lista de cidades do <0>GeoNames</0>, licenciada sob <1>CC BY 4.0</1>.",
     "credit": "Ícone do aplicativo e design visual do mapa por {{name}}",
     "source": "Código-fonte",

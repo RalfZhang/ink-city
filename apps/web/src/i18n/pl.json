@@ -34,6 +34,7 @@
   },
   "footer": {
     "osm": "Dane mapy drogowej © współtwórcy <0>OpenStreetMap</0>, na licencji <1>ODbL</1>.",
+    "disclaimer": "Niektóre linie mapy mogą być zniekształcone ze względów estetycznych; nie używaj jej jako dokładnej mapy.",
     "geonames": "Lista miast z <0>GeoNames</0>, na licencji <1>CC BY 4.0</1>.",
     "credit": "Ikona aplikacji i oprawa wizualna mapy: {{name}}",
     "source": "Kod źródłowy",

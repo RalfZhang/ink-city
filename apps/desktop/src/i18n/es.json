@@ -170,6 +170,7 @@
     "logsDesc": "Adjunta el registro al informar de un error.",
     "openLogs": "Abrir registros",
     "osmAttribution": "Datos del mapa de carreteras © colaboradores de <0>OpenStreetMap</0>, con licencia <1>ODbL</1>.",
+    "mapDisclaimer": "Algunas líneas del mapa pueden estar deformadas por estética; no lo uses como un mapa preciso.",
     "geonamesAttribution": "Lista de ciudades de <0>GeoNames</0>, con licencia <1>CC BY 4.0</1>.",
     "designCredit": "Icono de la aplicación y diseño visual del mapa por {{name}}",
     "devOn": "Modo desarrollador activado",

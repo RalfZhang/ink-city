@@ -34,6 +34,7 @@
   },
   "footer": {
     "osm": "Straßenkartendaten © <0>OpenStreetMap</0>-Mitwirkende, lizenziert unter <1>ODbL</1>.",
+    "disclaimer": "Einige Kartenlinien können aus gestalterischen Gründen verformt sein. Nicht als genaue Karte verwenden.",
     "geonames": "Städteliste von <0>GeoNames</0>, lizenziert unter <1>CC BY 4.0</1>.",
     "credit": "App-Symbol und visuelle Kartengestaltung von {{name}}",
     "source": "Quellcode",

@@ -170,6 +170,7 @@
     "logsDesc": "Sorun bildirirken günlüğü ekleyin.",
     "openLogs": "Günlükleri aç",
     "osmAttribution": "Yol haritası verileri © <0>OpenStreetMap</0> katkıda bulunanları, <1>ODbL</1> lisansı altındadır.",
+    "mapDisclaimer": "Bazı harita çizgileri estetik amaçla değiştirilmiş olabilir; kesin bir harita olarak kullanmayın.",
     "geonamesAttribution": "Şehir listesi <0>GeoNames</0> kaynaklıdır, <1>CC BY 4.0</1> lisansı altındadır.",
     "designCredit": "Uygulama simgesi ve harita görsel tasarımı: {{name}}",
     "devOn": "Geliştirici Modu açık",

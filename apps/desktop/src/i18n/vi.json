@@ -170,6 +170,7 @@
     "logsDesc": "Đính kèm nhật ký khi báo lỗi.",
     "openLogs": "Mở nhật ký",
     "osmAttribution": "Dữ liệu bản đồ đường phố © những người đóng góp cho <0>OpenStreetMap</0>, được cấp phép theo <1>ODbL</1>.",
+    "mapDisclaimer": "Một số đường nét trên bản đồ có thể được biến đổi vì mục đích thẩm mỹ; đừng dùng làm bản đồ chính xác.",
     "geonamesAttribution": "Danh sách thành phố từ <0>GeoNames</0>, được cấp phép theo <1>CC BY 4.0</1>.",
     "designCredit": "Biểu tượng ứng dụng và thiết kế hình ảnh bản đồ bởi {{name}}",
     "devOn": "Đã bật chế độ nhà phát triển",

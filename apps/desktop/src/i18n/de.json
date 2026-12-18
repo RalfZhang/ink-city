@@ -170,6 +170,7 @@
     "logsDesc": "Fügen Sie das Protokoll einem Fehlerbericht bei.",
     "openLogs": "Protokolle öffnen",
     "osmAttribution": "Straßenkartendaten © <0>OpenStreetMap</0>-Mitwirkende, lizenziert unter <1>ODbL</1>.",
+    "mapDisclaimer": "Einige Kartenlinien können aus gestalterischen Gründen verformt sein. Nicht als genaue Karte verwenden.",
     "geonamesAttribution": "Städteliste von <0>GeoNames</0>, lizenziert unter <1>CC BY 4.0</1>.",
     "designCredit": "App-Symbol und visuelle Kartengestaltung von {{name}}",
     "devOn": "Entwicklermodus ist an",

@@ -170,6 +170,7 @@
     "logsDesc": "Voeg het logbestand toe bij een probleemmelding.",
     "openLogs": "Logboeken openen",
     "osmAttribution": "Wegenkaartgegevens © <0>OpenStreetMap</0>-medewerkers, gelicentieerd onder <1>ODbL</1>.",
+    "mapDisclaimer": "Sommige kaartlijnen kunnen om esthetische redenen vervormd zijn; gebruik dit niet als nauwkeurige kaart.",
     "geonamesAttribution": "Stedenlijst van <0>GeoNames</0>, gelicentieerd onder <1>CC BY 4.0</1>.",
     "designCredit": "App-pictogram en visueel ontwerp van de kaart door {{name}}",
     "devOn": "Ontwikkelaarsmodus staat aan",

@@ -17,8 +17,9 @@ export const SITE_OWNER_URL = "https://ralfz.com/";
 /**
  * The imprint, at the foot of the second page: the data's attribution in full — a
  * licence obligation for both sources; the corner keeps their short credit in view
- * on every page (./CornerCredit.tsx) — the designer's credit and the site's
- * copyright. The source is the mark in the top corner (./TopBar.tsx).
+ * on every page (./CornerCredit.tsx) — a word that some lines are reshaped for
+ * looks (the water, generalized for the map's scale), the designer's credit and
+ * the site's copyright. The source is the mark in the top corner (./TopBar.tsx).
  */
 export default function Footer() {
   const { t } = useTranslation();
@@ -27,6 +28,7 @@ export default function Footer() {
       <p>
         <Trans i18nKey="footer.osm" components={[<ExtLink href={OSM_COPYRIGHT_URL} />, <ExtLink href={ODBL_URL} />]} />
       </p>
+      <p>{t("footer.disclaimer")}</p>
       <p>
         <Trans i18nKey="footer.geonames" components={[<ExtLink href={GEONAMES_URL} />, <ExtLink href={CC_BY_URL} />]} />
       </p>

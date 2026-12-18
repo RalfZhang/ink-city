@@ -45,8 +45,8 @@ function ExtLink({ href, children }: { href: string; children?: ReactNode }) {
 /**
  * About: what InkCity is, its website, and its version (seven clicks
  * on which unlock Dev Mode); updates, where the install can take them; help; and
- * at the foot, the imprint — the data's attribution in full, the designer, the
- * copyright — as the website's foot has it.
+ * at the foot, the imprint — the data's attribution in full, a word that some lines
+ * are reshaped for looks, the designer, the copyright — as the website's foot has it.
  */
 export default function AboutTab({ status, onToggleDevMode }: { status: Status; onToggleDevMode: () => Promise<void> }) {
   const { t, i18n } = useTranslation();
@@ -235,6 +235,7 @@ export default function AboutTab({ status, onToggleDevMode }: { status: Status; 
         <p>
           <Trans i18nKey="about.osmAttribution" components={[<ExtLink href={OSM_COPYRIGHT_URL} />, <ExtLink href={ODBL_URL} />]} />
         </p>
+        <p>{t("about.mapDisclaimer")}</p>
         <p>
           <Trans i18nKey="about.geonamesAttribution" components={[<ExtLink href={GEONAMES_URL} />, <ExtLink href={CC_BY_URL} />]} />
         </p>

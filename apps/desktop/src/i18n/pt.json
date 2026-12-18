@@ -170,6 +170,7 @@
     "logsDesc": "Anexe o registro ao relatar um problema.",
     "openLogs": "Abrir registros",
     "osmAttribution": "Dados do mapa de ruas © colaboradores do <0>OpenStreetMap</0>, licenciados sob <1>ODbL</1>.",
+    "mapDisclaimer": "Algumas linhas do mapa podem estar deformadas por estética; não o use como um mapa preciso.",
     "geonamesAttribution": "Lista de cidades do <0>GeoNames</0>, licenciada sob <1>CC BY 4.0</1>.",
     "designCredit": "Ícone do aplicativo e design visual do mapa por {{name}}",
     "devOn": "Modo de desenvolvedor ativado",

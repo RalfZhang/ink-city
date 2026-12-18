@@ -34,6 +34,7 @@
   },
   "footer": {
     "osm": "Wegenkaartgegevens © <0>OpenStreetMap</0>-medewerkers, gelicentieerd onder <1>ODbL</1>.",
+    "disclaimer": "Sommige kaartlijnen kunnen om esthetische redenen vervormd zijn; gebruik dit niet als nauwkeurige kaart.",
     "geonames": "Stedenlijst van <0>GeoNames</0>, gelicentieerd onder <1>CC BY 4.0</1>.",
     "credit": "App-pictogram en visueel ontwerp van de kaart door {{name}}",
     "source": "Broncode",

@@ -34,6 +34,7 @@
   },
   "footer": {
     "osm": "Yol haritası verileri © <0>OpenStreetMap</0> katkıda bulunanları, <1>ODbL</1> lisansı altındadır.",
+    "disclaimer": "Bazı harita çizgileri estetik amaçla değiştirilmiş olabilir; kesin bir harita olarak kullanmayın.",
     "geonames": "Şehir listesi <0>GeoNames</0> kaynaklıdır, <1>CC BY 4.0</1> lisansı altındadır.",
     "credit": "Uygulama simgesi ve harita görsel tasarımı: {{name}}",
     "source": "Kaynak kodu",

@@ -170,6 +170,7 @@
     "logsDesc": "Lampirkan log saat melaporkan masalah.",
     "openLogs": "Buka log",
     "osmAttribution": "Data peta jalan © kontributor <0>OpenStreetMap</0>, dilisensikan di bawah <1>ODbL</1>.",
+    "mapDisclaimer": "Beberapa garis peta mungkin diubah demi estetika; jangan gunakan sebagai peta yang akurat.",
     "geonamesAttribution": "Daftar kota dari <0>GeoNames</0>, dilisensikan di bawah <1>CC BY 4.0</1>.",
     "designCredit": "Ikon aplikasi dan desain visual peta oleh {{name}}",
     "devOn": "Mode Pengembang aktif",

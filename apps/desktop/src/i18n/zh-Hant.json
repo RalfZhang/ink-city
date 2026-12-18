@@ -170,6 +170,7 @@
     "logsDesc": "回報問題時請附上記錄檔。",
     "openLogs": "開啟記錄檔",
     "osmAttribution": "道路地圖資料 © <0>OpenStreetMap</0> 貢獻者，依 <1>ODbL</1> 協議授權。",
+    "mapDisclaimer": "部分地圖線條可能為美觀而變形，請勿作為精確地圖使用。",
     "geonamesAttribution": "城市清單來自 <0>GeoNames</0>，依 <1>CC BY 4.0</1> 授權。",
     "designCredit": "應用程式圖示與地圖視覺設計：{{name}}",
     "devOn": "已開啟開發者模式",

@@ -170,6 +170,7 @@
     "logsDesc": "Attach the log when reporting a bug.",
     "openLogs": "Open logs",
     "osmAttribution": "Road map data © <0>OpenStreetMap</0> contributors, licensed under <1>ODbL</1>.",
+    "mapDisclaimer": "Some map lines may be reshaped for looks; don't rely on this map for accuracy.",
     "geonamesAttribution": "City list from <0>GeoNames</0>, licensed under <1>CC BY 4.0</1>.",
     "designCredit": "App icon and map visual design by {{name}}",
     "devOn": "Dev Mode is on",

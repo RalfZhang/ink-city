@@ -34,6 +34,7 @@
   },
   "footer": {
     "osm": "道路地圖資料 © <0>OpenStreetMap</0> 貢獻者，依 <1>ODbL</1> 協議授權。",
+    "disclaimer": "部分地圖線條可能為美觀而變形，請勿作為精確地圖使用。",
     "geonames": "城市清單來自 <0>GeoNames</0>，依 <1>CC BY 4.0</1> 授權。",
     "credit": "應用程式圖示與地圖視覺設計：{{name}}",
     "source": "原始碼",

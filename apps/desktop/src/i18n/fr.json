@@ -170,6 +170,7 @@
     "logsDesc": "Joignez le journal à un signalement de problème.",
     "openLogs": "Ouvrir les journaux",
     "osmAttribution": "Données cartographiques routières © les contributeurs d'<0>OpenStreetMap</0>, sous licence <1>ODbL</1>.",
+    "mapDisclaimer": "Certains tracés peuvent être déformés par souci esthétique. Ne l'utilisez pas comme une carte précise.",
     "geonamesAttribution": "Liste des villes fournie par <0>GeoNames</0>, sous licence <1>CC BY 4.0</1>.",
     "designCredit": "Icône de l'application et conception visuelle de la carte par {{name}}",
     "devOn": "Mode développeur activé",

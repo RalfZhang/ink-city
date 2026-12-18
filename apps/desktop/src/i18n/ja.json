@@ -170,6 +170,7 @@
     "logsDesc": "不具合報告の際はログを添付してください。",
     "openLogs": "ログを開く",
     "osmAttribution": "道路地図データ © <0>OpenStreetMap</0> の貢献者、<1>ODbL</1> の下でライセンスされています。",
+    "mapDisclaimer": "一部の線は見た目のために変形している場合があります。正確な地図としては使わないでください。",
     "geonamesAttribution": "都市リストは <0>GeoNames</0> より、<1>CC BY 4.0</1> の下でライセンスされています。",
     "designCredit": "アプリアイコンとマップのビジュアルデザイン：{{name}}",
     "devOn": "開発者モードをオンにしました",

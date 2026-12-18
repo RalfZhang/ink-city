@@ -34,6 +34,7 @@
   },
   "footer": {
     "osm": "Données cartographiques routières © les contributeurs d'<0>OpenStreetMap</0>, sous licence <1>ODbL</1>.",
+    "disclaimer": "Certains tracés peuvent être déformés par souci esthétique. Ne l'utilisez pas comme une carte précise.",
     "geonames": "Liste des villes fournie par <0>GeoNames</0>, sous licence <1>CC BY 4.0</1>.",
     "credit": "Icône de l'application et conception visuelle de la carte par {{name}}",
     "source": "Code source",
