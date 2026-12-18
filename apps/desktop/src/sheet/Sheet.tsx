@@ -55,7 +55,6 @@ export default function Sheet({
 }) {
   const { t } = useTranslation();
   const body = useRef<HTMLDivElement>(null);
-  const low = tab === "style" || tab === "lab";
 
   // A tab opens at its top.
   useEffect(() => {
@@ -63,7 +62,7 @@ export default function Sheet({
   }, [tab]);
 
   return (
-    <div className={`sheet${open ? " is-open" : ""}${low ? " is-low" : ""}`} aria-hidden={!open} inert={!open}>
+    <div className={`sheet${open ? " is-open" : ""}`} aria-hidden={!open} inert={!open}>
       <div className="sheet__head">
         <div className="tabs" role="tablist">
           {tabs.map((id) => (
