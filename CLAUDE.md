@@ -1,6 +1,6 @@
 # InkCity
 
-A Tauri (Rust + React/TS) desktop app shipping signed bundles for macOS (universal), Windows and Linux (x86_64), and the website that plays the same daily game in a browser.
+A Tauri (Rust + React/TS) desktop app shipping signed bundles for macOS (one per chip, Apple silicon and Intel), Windows and Linux (x86_64), and the website that plays the same daily game in a browser.
 
 ## Workspace layout
 

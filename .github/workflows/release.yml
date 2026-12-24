@@ -1,9 +1,10 @@
 name: Release
 
-# Builds signed desktop bundles for macOS (universal), Windows and Linux (x86_64)
-# on a version tag, publishes them to a GitHub Release, and generates the signed
-# updater manifest (latest.json) that the in-app updater reads. See apps/desktop/src-tauri's
-# plugins.updater config and apps/desktop/src/sheet/AboutTab.tsx.
+# Builds signed desktop bundles for macOS (one per chip: Apple silicon and Intel),
+# Windows and Linux (x86_64) on a version tag, publishes them to a GitHub Release,
+# and generates the signed updater manifest (latest.json) that the in-app updater
+# reads. See apps/desktop/src-tauri's plugins.updater config and
+# apps/desktop/src/sheet/AboutTab.tsx.
 #
 # Linux ships .deb + .rpm and deliberately NOT an AppImage, so it contributes no
 # updater artifacts — `updates::supported()` reports false on Linux and the About
@@ -77,8 +78,13 @@ jobs:
           # emits them through log::debug!, so at the default log level the
           # actual complaint is discarded and the build fails with nothing to
           # go on. Verbose keeps those lines. See docs/ci-release-troubleshooting.md.
+          #
+          # One bundle per chip, not a universal one: a universal bundle carries
+          # both chips' code, the bun-compiled sidecar's above all, and came to
+          # twice the size (155 MB for v0.16.2). This leg builds Apple silicon's;
+          # Intel's is the second tauri-action step below, in this same leg.
           - platform: macos-latest
-            args: "--target universal-apple-darwin --verbose"
+            args: "--target aarch64-apple-darwin --verbose"
           - platform: windows-latest
             args: ""
           # Pinned, not `ubuntu-latest`. An AppImage links against the glibc of
@@ -165,25 +171,13 @@ jobs:
       - name: Setup Bun
         uses: oven-sh/setup-bun@v2
 
-      # `tauri build --target universal-apple-darwin` needs sidecar binaries
-      # under BOTH naming schemes, because two different stages resolve the
-      # externalBin path independently: build.rs runs once per real arch
-      # (TARGET=aarch64-apple-darwin, then TARGET=x86_64-apple-darwin — cargo
-      # has no such thing as a "universal" target) and looks up the
-      # arch-specific name each time, while the bundler's final packaging
-      # step runs once, after both cargo passes, and looks up the
-      # `-universal-apple-darwin` name to embed in the app. So all three
-      # files — both arch binaries and the lipo'd universal one — must exist
-      # together; don't delete the arch ones after lipo-ing.
-      - name: Build osm-cli sidecar (macOS universal)
+      # Each `tauri build --target <triple>` embeds the sidecar named for its
+      # own triple, and the macOS leg builds both chips, so it needs both.
+      - name: Build osm-cli sidecar (macOS)
         if: matrix.platform == 'macos-latest'
         run: |
           pnpm exec tsx scripts/build-sidecar.ts --bun-target=bun-darwin-arm64 --triple=aarch64-apple-darwin
           pnpm exec tsx scripts/build-sidecar.ts --bun-target=bun-darwin-x64 --triple=x86_64-apple-darwin
-          lipo -create \
-            apps/desktop/src-tauri/binaries/ink-city-osm-cli-aarch64-apple-darwin \
-            apps/desktop/src-tauri/binaries/ink-city-osm-cli-x86_64-apple-darwin \
-            -output apps/desktop/src-tauri/binaries/ink-city-osm-cli-universal-apple-darwin
 
       # `pnpm exec`, not `npx`, in all three sidecar steps. Since npm 11.21.2
       # (Node 24.24), npx quotes the bin's name for cmd.exe, and cmd.exe then
@@ -285,12 +279,15 @@ jobs:
           args: ${{ matrix.args }}
           # Version-free asset names, so `releases/latest/download/<name>` is a
           # permanent link to the newest installer — the README's download links
-          # and the website's buttons rely on it: InkCity_universal.dmg,
-          # InkCity_x64-setup.exe, InkCity_x64.msi, InkCity_amd64.deb,
-          # InkCity_x86_64.rpm, plus the updater's InkCity_universal.app.tar.gz
-          # (tauri-action never put the version in that one). Like the updater
+          # and the website's buttons rely on it: InkCity_AppleSilicon.dmg,
+          # InkCity_Intel.dmg, InkCity_x64-setup.exe, InkCity_x64.msi,
+          # InkCity_amd64.deb, InkCity_x86_64.rpm, plus the updater's
+          # InkCity_AppleSilicon.app.tar.gz and InkCity_Intel.app.tar.gz
+          # (tauri-action never put the version in those). Like the updater
           # manifest, those links only move to a new version when the publish job
-          # below flips the release to latest.
+          # below flips the release to latest. macOS used to ship one universal
+          # bundle, InkCity_universal.dmg / .app.tar.gz; links to those names stop
+          # resolving once a per-chip release is latest.
           #
           # `assetNamePattern` is the v0 spelling. v1 renamed it to
           # `releaseAssetNamePattern`, and an unknown `with:` key is only a
@@ -299,13 +296,47 @@ jobs:
           #
           # latest.json is unaffected: tauri-action builds its URLs by looking the
           # uploaded assets up through this same pattern (and pairs each .sig with
-          # the name minus `.sig`), and installed clients only follow those URLs.
-          # [setup] renders as "-setup" for the NSIS installer and empty for every
-          # other bundle; [arch] is per bundle (universal / x64 / amd64 / x86_64);
-          # [ext] includes `.sig`. Together they keep every name distinct.
+          # the name minus `.sig`), its keys (darwin-aarch64 and so on) come from
+          # each build's target rather than from these names, and installed
+          # clients only follow those URLs.
+          # A Mac's bundle names its chip in the words Apple uses, not as [arch],
+          # which would read aarch64 and x64; the Intel step below has its own
+          # pattern. Elsewhere [setup] renders as "-setup" for the NSIS installer
+          # and empty for every other bundle, and [arch] is per bundle (x64 /
+          # amd64 / x86_64). [ext] includes `.sig`. Together they keep every name
+          # distinct.
           # A second WiX language would collide (there is no [lang] placeholder),
           # and GitHub would reject the duplicate upload, failing the job loudly.
-          assetNamePattern: "[name]_[arch][setup][ext]"
+          assetNamePattern: ${{ matrix.platform == 'macos-latest' && '[name]_AppleSilicon[ext]' || '[name]_[arch][setup][ext]' }}
+
+      # The Intel Mac's bundle, built after Apple silicon's in the same leg rather
+      # than in a matrix leg of its own. tauri-action adds each build's entries to
+      # the release's latest.json by downloading it, editing it and uploading it
+      # again, so two legs that finish within seconds of each other can drop
+      # each other's entries, or fail on a latest.json the other just replaced —
+      # and two builds of one app on one runner image are apt to finish that
+      # close. One after the other they can't race. Both targets also stay in one Rust
+      # cache, as they were in the universal build.
+      #
+      # Everything but `args` and `assetNamePattern` is the step above's, and has
+      # to stay so.
+      - name: Build and release (macOS Intel)
+        if: matrix.platform == 'macos-latest'
+        uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+        with:
+          projectPath: apps/desktop
+          tauriScript: pnpm tauri
+          tagName: ${{ env.RELEASE_TAG }}
+          releaseName: "InkCity ${{ env.RELEASE_TAG }}"
+          releaseBody: "See the assets below to download and install."
+          releaseDraft: true
+          prerelease: false
+          args: "--target x86_64-apple-darwin --verbose"
+          assetNamePattern: "[name]_Intel[ext]"
 
       # macOS 26 renders the app icon from a compiled asset catalog, not the
       # .icns: the bundler runs `actool` over apps/desktop/src-tauri/icons/InkCity.icon to
@@ -322,42 +353,47 @@ jobs:
       # intended shape, not an oversight: `publish` needs this job, so the release
       # stays a draft and the updater never sees it. Re-running the workflow
       # against the same tag overwrites the assets in place.
-      - name: Verify the macOS 26 icon was compiled into the bundle
+      - name: Verify the macOS 26 icon was compiled into the bundles
         if: matrix.platform == 'macos-latest'
         shell: bash
         run: |
           set -euo pipefail
           shopt -s nullglob
-          apps=(apps/desktop/src-tauri/target/universal-apple-darwin/release/bundle/macos/*.app)
-          if [ ${#apps[@]} -ne 1 ]; then
-            echo "::error::expected exactly one .app, found ${#apps[@]}"
-            exit 1
-          fi
-          app="${apps[0]}"
-          if [ ! -f "$app/Contents/Resources/Assets.car" ]; then
-            echo "::error::Assets.car missing from $app — actool was skipped (Xcode < 26?)"
-            actool --version --output-format=human-readable-text || true
-            exit 1
-          fi
-          plutil -extract CFBundleIconName raw -o - "$app/Contents/Info.plist" \
-            || { echo "::error::CFBundleIconName missing — macOS 26 would fall back to the .icns"; exit 1; }
-          # Informational, not a gate: InkCity.icon carries dark-appearance layer
-          # variants, so a healthy catalog lists NSAppearanceNameDarkAqua here.
-          # Not asserted because assetutil's output format isn't contractual and a
-          # false failure would block a release over formatting.
-          echo "--- appearances in Assets.car ---"
-          assetutil --info "$app/Contents/Resources/Assets.car" | grep -i appearance | sort -u || true
+          for target in aarch64-apple-darwin x86_64-apple-darwin; do
+            apps=(apps/desktop/src-tauri/target/$target/release/bundle/macos/*.app)
+            if [ ${#apps[@]} -ne 1 ]; then
+              echo "::error::expected exactly one .app for $target, found ${#apps[@]}"
+              exit 1
+            fi
+            app="${apps[0]}"
+            if [ ! -f "$app/Contents/Resources/Assets.car" ]; then
+              echo "::error::Assets.car missing from $app — actool was skipped (Xcode < 26?)"
+              actool --version --output-format=human-readable-text || true
+              exit 1
+            fi
+            plutil -extract CFBundleIconName raw -o - "$app/Contents/Info.plist" \
+              || { echo "::error::CFBundleIconName missing from $app — macOS 26 would fall back to the .icns"; exit 1; }
+            # Informational, not a gate: InkCity.icon carries dark-appearance layer
+            # variants, so a healthy catalog lists NSAppearanceNameDarkAqua here.
+            # Not asserted because assetutil's output format isn't contractual and a
+            # false failure would block a release over formatting.
+            echo "--- appearances in $target's Assets.car ---"
+            assetutil --info "$app/Contents/Resources/Assets.car" | grep -i appearance | sort -u || true
+          done
 
   # tauri-action merges each leg's entries into the release's existing
-  # latest.json, and for a universal macOS build it deliberately leaves
-  # darwin-aarch64 / darwin-x86_64 (and their `-app` twins) alone if they are
-  # already there — it takes them for native builds. A fresh release has none, so
-  # a normal run never notices. A dispatch re-run into a release that already has
-  # a latest.json does: the macOS leg replaces InkCity_universal.app.tar.gz under
-  # the same name but keeps the previous build's signature, so every macOS update
-  # fails verification. That shipped once, on the 2026-10-18 rebuild of v0.13.0.
+  # latest.json. While macOS shipped one universal build, that merge left
+  # darwin-aarch64 / darwin-x86_64 (and their `-app` twins) alone if
+  # they were already there — it takes them for native builds. A fresh release
+  # has none, so a normal run never noticed. A dispatch re-run into a release
+  # that already had a latest.json did: the macOS leg replaced
+  # InkCity_universal.app.tar.gz under the same name but kept the previous
+  # build's signature, so every macOS update failed verification. That shipped
+  # once, on the 2026-10-18 rebuild of v0.13.0. The per-chip builds overwrite
+  # their own entries, which closes that route; this job stays as the backstop
+  # for any other.
   #
-  # So once every leg has finished, point each entry's signature at the .sig
+  # Once every leg has finished, it points each entry's signature at the .sig
   # uploaded next to the asset it names. The leg that built an asset uploads its
   # .sig with it, which makes that copy the authoritative one. On a normal release
   # every entry already matches and nothing is uploaded. It runs even when a leg

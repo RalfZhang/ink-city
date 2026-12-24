@@ -60,10 +60,9 @@ const THROUGHPUT_GRACE: Duration = Duration::from_secs(20);
 /// second pass drops this guard entirely.
 const MIN_THROUGHPUT: u64 = 50 * 1024;
 
-/// Smallest total that could be a real bundle. The smallest platform bundle is
-/// ~35 MB and the macOS universal one ~70, so this is orders of magnitude clear
-/// of a genuine size — it is here to catch a relay's error page, not to
-/// validate a bundle.
+/// Smallest total that could be a real bundle. Every platform's bundle is tens
+/// of megabytes, so this is orders of magnitude clear of a genuine size — it is
+/// here to catch a relay's error page, not to validate a bundle.
 const MIN_PLAUSIBLE_TOTAL: u64 = 1024 * 1024;
 
 /// Hard ceiling for a response that never said how big it is. Nothing bounds a

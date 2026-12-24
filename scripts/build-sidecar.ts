@@ -21,17 +21,12 @@
 // bun cross-compiles, so any of those can be produced from any host — handy for
 // checking a Linux or Windows build without leaving your machine.
 //
-// macOS universal builds need a fat binary, which `bun build --compile` can't
-// produce directly: build the two arch-specific binaries above, then
-//   lipo -create -output apps/desktop/src-tauri/binaries/ink-city-osm-cli-universal-apple-darwin \
-//     apps/desktop/src-tauri/binaries/ink-city-osm-cli-aarch64-apple-darwin \
-//     apps/desktop/src-tauri/binaries/ink-city-osm-cli-x86_64-apple-darwin
-// Keep all three files — don't delete the arch-specific ones afterward.
-// `tauri build --target universal-apple-darwin` needs both: build.rs runs
-// once per real arch (cargo has no literal "universal" target) and looks up
-// the arch-specific name each time, while the bundler's final packaging step
-// runs once, after both cargo passes, and looks up the
-// `-universal-apple-darwin` name to embed in the app.
+// Releases build macOS once per chip, each `tauri build --target <triple>`
+// embedding the binary for its own triple (.github/workflows/release.yml). A
+// universal build (`--target universal-apple-darwin`) would need a third one,
+// `lipo -create`d from those two as ink-city-osm-cli-universal-apple-darwin, with
+// both kept next to it: build.rs looks up the per-arch names, once per arch, and
+// the bundler the universal one.
 
 import { execFileSync } from "node:child_process";
 import { mkdirSync, readdirSync, rmSync } from "node:fs";
