@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.16.3](https://github.com/RalfZhang/ink-city/compare/v0.16.2...v0.16.3) (2026-12-24)
+
+
+### Bug Fixes
+
+* optimize app size for macOS ([ba91ba5](https://github.com/RalfZhang/ink-city/commit/ba91ba504618152880ca9df8396dfe4d9e268822))
+
 ## [0.16.2](https://github.com/RalfZhang/ink-city/compare/v0.16.1...v0.16.2) (2026-12-18)
 
 
