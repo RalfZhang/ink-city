@@ -25,7 +25,8 @@
     "share": "Kirim ke saya",
     "copied": "Tautan disalin",
     "kind": {
-      "dmg": "Apple silicon & Intel",
+      "appleSilicon": "Apple silicon",
+      "intel": "Intel",
       "exe": "Penginstal",
       "msi": "Paket MSI",
       "deb": "Debian, Ubuntu",

@@ -25,7 +25,8 @@
     "share": "Kendime gönder",
     "copied": "Bağlantı kopyalandı",
     "kind": {
-      "dmg": "Apple silicon ve Intel",
+      "appleSilicon": "Apple silicon",
+      "intel": "Intel",
       "exe": "Yükleyici",
       "msi": "MSI paketi",
       "deb": "Debian, Ubuntu",

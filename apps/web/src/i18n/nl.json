@@ -25,7 +25,8 @@
     "share": "Naar mezelf sturen",
     "copied": "Link gekopieerd",
     "kind": {
-      "dmg": "Apple silicon en Intel",
+      "appleSilicon": "Apple silicon",
+      "intel": "Intel",
       "exe": "Installatieprogramma",
       "msi": "MSI-pakket",
       "deb": "Debian, Ubuntu",

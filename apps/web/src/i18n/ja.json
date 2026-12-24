@@ -25,7 +25,8 @@
     "share": "自分に送る",
     "copied": "リンクをコピーしました",
     "kind": {
-      "dmg": "Apple シリコン・Intel",
+      "appleSilicon": "Apple シリコン",
+      "intel": "Intel",
       "exe": "インストーラー",
       "msi": "MSI パッケージ",
       "deb": "Debian、Ubuntu",

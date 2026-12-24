@@ -11,14 +11,19 @@ import { GITHUB_REPO } from "./constants";
 export const DESKTOP_PLATFORMS = ["macos", "windows", "linux"] as const;
 export type DesktopPlatform = (typeof DESKTOP_PLATFORMS)[number];
 
-/** What kind of file a download is — what the website words its label from. */
-export type InstallerKind = "dmg" | "exe" | "msi" | "deb" | "rpm";
+/** What the website words a download's label from: the Macs a disk image is for, or the kind of package. */
+export type InstallerKind = "appleSilicon" | "intel" | "exe" | "msi" | "deb" | "rpm";
 
 export type DesktopDownload = { file: string; kind: InstallerKind };
 
 /** Each platform's installers, the one to offer first leading. */
 export const DESKTOP_DOWNLOADS: Readonly<Record<DesktopPlatform, readonly DesktopDownload[]>> = {
-  macos: [{ file: "InkCity_universal.dmg", kind: "dmg" }],
+  // A disk image per chip. Apple silicon's leads: it's most Macs, and most browsers
+  // won't say which chip a Mac has.
+  macos: [
+    { file: "InkCity_AppleSilicon.dmg", kind: "appleSilicon" },
+    { file: "InkCity_Intel.dmg", kind: "intel" },
+  ],
   windows: [
     { file: "InkCity_x64-setup.exe", kind: "exe" },
     { file: "InkCity_x64.msi", kind: "msi" },
@@ -36,6 +41,11 @@ export const DESKTOP_PLATFORM_NAMES: Readonly<Record<DesktopPlatform, string>> =
   windows: "Windows",
   linux: "Linux",
 };
+
+/** The download's file type, as the website shows it beside the label: "dmg", "exe"… */
+export function downloadExtension(d: DesktopDownload): string {
+  return d.file.slice(d.file.lastIndexOf(".") + 1);
+}
 
 /** The latest release's copy of `file`, straight from GitHub. */
 export function desktopDownloadUrl(file: string): string {

@@ -25,7 +25,8 @@
     "share": "나에게 보내기",
     "copied": "링크를 복사했습니다",
     "kind": {
-      "dmg": "Apple 실리콘 및 Intel",
+      "appleSilicon": "Apple 실리콘",
+      "intel": "Intel",
       "exe": "설치 프로그램",
       "msi": "MSI 패키지",
       "deb": "Debian, Ubuntu",

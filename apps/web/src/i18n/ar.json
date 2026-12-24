@@ -25,7 +25,8 @@
     "share": "أرسله إلى نفسي",
     "copied": "تم نسخ الرابط",
     "kind": {
-      "dmg": "Apple silicon وIntel",
+      "appleSilicon": "Apple silicon",
+      "intel": "Intel",
       "exe": "برنامج التثبيت",
       "msi": "حزمة MSI",
       "deb": "Debian وUbuntu",

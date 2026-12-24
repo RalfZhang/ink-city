@@ -25,7 +25,8 @@
     "share": "傳給自己",
     "copied": "已複製連結",
     "kind": {
-      "dmg": "Apple 晶片與 Intel",
+      "appleSilicon": "Apple 晶片",
+      "intel": "Intel",
       "exe": "安裝程式",
       "msi": "MSI 安裝套件",
       "deb": "Debian、Ubuntu",

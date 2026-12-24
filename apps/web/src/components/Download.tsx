@@ -5,6 +5,7 @@ import {
   DESKTOP_PLATFORM_NAMES,
   DESKTOP_PLATFORMS,
   desktopDownloadUrl,
+  downloadExtension,
   type DesktopDownload,
 } from "@inkcity/core";
 import { formatCountdown, useUntilMidnight } from "@inkcity/ui/game/time";
@@ -40,7 +41,7 @@ export function DownloadOptions({ visitor }: { visitor: Visitor }) {
     primary = (
       <div className="downloads__row">
         {DESKTOP_DOWNLOADS.linux.map((d) => (
-          <FileButton key={d.file} file={d} label={`.${d.kind}`} hint={kind(d)} />
+          <FileButton key={d.file} file={d} label={`.${downloadExtension(d)}`} hint={kind(d)} />
         ))}
       </div>
     );
@@ -51,7 +52,7 @@ export function DownloadOptions({ visitor }: { visitor: Visitor }) {
       <FileButton
         file={first}
         label={t("download.button", { os: DESKTOP_PLATFORM_NAMES[visitor] })}
-        hint={`${kind(first)} · .${first.kind}`}
+        hint={`${kind(first)} · .${downloadExtension(first)}`}
         icon
       />
     );
@@ -71,7 +72,7 @@ export function DownloadOptions({ visitor }: { visitor: Visitor }) {
               <span>{t("download.button", { os: DESKTOP_PLATFORM_NAMES[platform] })}</span>
               {files.map((d) => (
                 <a key={d.file} className="ink-link" href={desktopDownloadUrl(d.file)}>
-                  {kind(d)} · .{d.kind}
+                  {kind(d)} · .{downloadExtension(d)}
                 </a>
               ))}
             </li>

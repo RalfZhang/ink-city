@@ -25,7 +25,8 @@
     "share": "खुद को भेजें",
     "copied": "लिंक कॉपी हो गया",
     "kind": {
-      "dmg": "Apple silicon और Intel",
+      "appleSilicon": "Apple silicon",
+      "intel": "Intel",
       "exe": "इंस्टॉलर",
       "msi": "MSI पैकेज",
       "deb": "Debian, Ubuntu",
