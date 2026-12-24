@@ -8,8 +8,11 @@
       name="description"
       content="Every day a new city, drawn in ink from OpenStreetMap. Guess which country it's in, then make it your desktop wallpaper."
     />
+    <!-- A link may add to the address (?lang=, ?fbclid=, …); it's still this one page. -->
+    <link rel="canonical" href="https://inkcity.ralfz.com/" />
     <meta name="theme-color" content="#eee8d6" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
+    <meta property="og:site_name" content="InkCity" />
     <meta property="og:title" content="InkCity — guess today's city" />
     <meta
       property="og:description"
@@ -28,6 +31,13 @@
     <meta property="og:image:height" content="400" />
     <meta property="og:image:alt" content="InkCity's name over the game's line, waiting for a country or region to be typed" />
     <meta name="twitter:card" content="summary_large_image" />
+    <!--
+      The site's name in search results, as og:site_name gives it to link previews.
+      Without it, Google may name this subdomain's pages after its domain, ralfz.com.
+    -->
+    <script type="application/ld+json">
+      { "@context": "https://schema.org", "@type": "WebSite", "name": "InkCity", "url": "https://inkcity.ralfz.com/" }
+    </script>
     <!-- The tray's glyph (public/favicon.svg, which follows the browser's theme), and its raster for browsers that take no SVG icon. -->
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -44,7 +54,20 @@
 
   <body>
     <div id="root"></div>
-    <noscript>InkCity draws today's map in your browser, which needs JavaScript.</noscript>
+    <!--
+      For a visitor without JavaScript, and for the crawlers that don't run it (most AI
+      ones): what the page is, and where the app is.
+    -->
+    <noscript>
+      <div style="display: grid; gap: 1em; max-width: 36em; margin: 2em; line-height: 1.5">
+        <p>InkCity draws today's map in your browser, which needs JavaScript.</p>
+        <p>
+          Every day a new city, drawn in ink from OpenStreetMap: guess which country it's in. The free, open-source
+          InkCity app makes each day's city your desktop wallpaper, on macOS, Windows and Linux:
+          <a class="ink-link" href="https://github.com/RalfZhang/ink-city/releases/latest">download it on GitHub</a>.
+        </p>
+      </div>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
